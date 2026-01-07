@@ -1,0 +1,116 @@
+//DO NOT REMOVE PACKAGE LINE
+//Without this line authograder will not run correctly
+//You can comment it while you work on the problem
+//When everything works - uncomment and submit!
+
+
+/*HW 4
+Name:
+
+AI Use Disclosure:
+Tool: [Name of AI tool, e.g., ChatGPT, Copilot, etc.]
+Purpose: [Explain what you used it for, e.g., brainstorming, debugging hint, test case
+generation]
+Details: [Briefly describe prompts or outputs you relied on, if any]
+*/
+
+import java.util.Iterator;
+
+/*
+AI Disclosure:
+Type: ChatGPT
+Reason: Error explanation
+Prompt: I hadn't created the size getter yet but didn't realize it, so when the test was
+asking for the size method I wasn't sure what it meant. I asked it to explain what the
+error meant and proceeded accordingly
+ */
+public class Deck implements Iterable<Card> {
+    private DoubleNode<Card> top;
+    private DoubleNode<Card> last;
+    private int size;
+    //Default constructor that generates a full list of card in specific order
+    //top [A♥, 2♥,..., K♥, A♦, ..., K♦, A♣, ..., K♣, A♠, ..., K♠] last
+
+    public Deck(){
+        //put your code here
+        top = null;
+        last = null;
+        size = 0;
+        String[] suit = {"\u2665", "\u2666", "\u2663", "\u2660"};
+        String[] rank = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
+        for (int i = 0; i<suit.length; i++){
+            for (int j = 0; j<rank.length; j++){
+                Card card = new Card(rank[j], suit[i]);
+                DoubleNode c = new DoubleNode(card);
+
+                if (top == null){
+                    top = c;
+                    last = c;
+                }
+                else{
+                    last.next = c;
+                    c.prev = last;
+                    last = c;
+                }
+                size++;
+            }
+        }
+    }
+	//Constractor requires array of cards
+    public Deck(Card[] arr){
+        //put your code here
+        top = null;
+        last = null;
+        size = 0;
+        for (int i = 0; i<arr.length; i++){
+            DoubleNode card = new DoubleNode(arr[i]);
+            if (top==null){
+                top = card;
+                last = card;
+            }
+            else{
+                last.next = card;
+                card.prev = last;
+                last = card;
+            }
+            size++;
+        }
+
+    }
+    //Add getters
+    public int size() {
+        return size;
+    }
+    public DoubleNode<Card> getTop(){
+        return top;
+    }
+    public DoubleNode<Card> getLast(){
+        return last;
+    }
+
+    //put your code here
+    //add toString methods: card in their order starting from top to the last
+    //For example, if used Default constructor: [A♥, 2♥,..., K♥, A♦, ..., K♦, A♣, ..., K♣, A♠, ..., K♠]
+
+    public String toString(){
+        //put your code here
+        StringBuilder sb = new StringBuilder();
+        DoubleNode<Card> current = top;
+        sb.append("[");
+        while (current != null){
+            sb.append(current.data);
+            if (current.next !=null){
+                sb.append(", ");
+            }
+            current = current.next;
+        }
+        sb.append("]");
+        return sb.toString().trim();
+    }
+    @Override
+    public Iterator<Card> iterator(){
+        return new TopToLastIterator(this);
+    }
+    //add default iterator (don't forget to add implements to class, if needed)
+
+}

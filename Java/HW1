@@ -1,0 +1,104 @@
+
+import java.util.Arrays;
+import static java.lang.Math.*;
+import java.util.Scanner;
+/*
+AI Use Disclosure:
+Tool: ChatGPT
+Purpose: Error Explanation
+Details: I asked it to explain what "Change signature of 'match'" meant, along with various
+other errors I received as I worked on this project
+*/
+/*Please make sure to use good practices of coding
+indent, write comment, use meaningful variable names*/
+public class HW1 {
+    public static void main(String[] args){
+        //test code
+        System.out.println(match("TAGCT", "ATCGA"));
+    }
+    public static int match(String S1, String S2){
+        int count = 0;
+        for(int i=0; i<Math.min(S1.length(), S2.length());i++){
+            if (S1.charAt(i) == 'A' && S2.charAt(i) =='T'){ //This matches each letter in a DNA sequence to its corresponding letter
+                count ++; //this returns the total number of complete "matches"
+            }
+            if (S1.charAt(i) == 'G' && S2.charAt(i) == 'C'){
+                count++;
+            }
+            if (S1.charAt(i)=='T' && S2.charAt(i)=='A'){
+                count++;
+            }
+            if (S1.charAt(i)=='C' && S2.charAt(i)=='G'){
+                count++;
+            }
+            }
+        return count;
+    }
+    public static int[] countLastDigits(int[] num){
+        int[] total = new int[10]; //this stores the array that will be displayed once the program is run
+        for(int i=0; i<num.length; i++){ //iterates through the array of numbers
+            for(int j = 0; j<total.length;j++){ //iterates through the array we've made to find the number we're looking for's location
+                if(Math.abs(num[i]) % 10 ==j){
+                    total[j]++;//updates the total of each last digit
+                }
+            }
+        }
+        return total;
+    }
+/*Write gcd method here. The method accepts two integer numbers as a parameter
+and returns greatest common divisor of those two numbers.*/
+    public static int gcd(int x, int y){
+        x = Math.abs(x); //gives absolute value of x
+        y = Math.abs(y); //gives absolute value of y
+        if (x==0){ //the following two statements are base cases in case x or y should be 0
+            return y;
+        }
+        if (y==0){
+            return x;
+        }
+        if (Math.max(x,y) % Math.min(x,y)==0){ //this checks we're getting a remainder or not
+            return Math.min(x,y);
+        }
+        if (x==1 || y==1){ //a base case that returns 1 should both x and y be 1
+            return 1;
+        }
+        return gcd(Math.min(x,y), Math.max(x,y)% Math.min(x,y)); // a recursive statement meant to iterate through the two numbers provided
+    }
+/*Write boyGirl method here.The method takes as a parameter a Scanner
+holding a sequence of string/integer pairs and that prints to the consol (System.out)
+sum of boys numbers and sum of girls numbers.*/
+    public static void boyGirl(Scanner scan){
+        int xcount=0; //these are totals for the # of boys, girls and their respective sums
+        int ycount=0;
+        int xsum=0;
+        int ysum=0;
+        int total =0;
+        while(scan.hasNext()){
+            scan.next(); // skips total as it's irrelevant
+            total++; //adds to the total number of people
+            if(scan.hasNextInt()){ //checks for a number after the name
+                if(total%2==1){ // if/else statement checks whether to add to the boy or girl counter
+                    xcount++;
+                    xsum+= scan.nextInt();
+                }
+                else{
+                    ycount++;
+                    ysum+= scan.nextInt();
+                }
+            }
+        }
+        System.out.println(xcount + " boys, "+ ycount+ " girls\n" + "Boys sum = " + xsum + "\nGirls sum = "+ ysum);
+    }
+/*Write showThrees method here. The method takes an integer number as a parameter and
+prints on the console (System.out) factors of 3 in a given integer in specified format.*/
+    public static void showThrees(int num){
+        int og_num = num; //stores original number to be printed later
+        String threes = ""; //this string will hold however many threes there are.
+        while (num%3==0){ //continues while the number is still divisible by three
+            threes += "3 * "; //keeps track of how many threes are in one number
+            num = num/3; //divides the number by 3 and loops until it is no longer divisible by 3
+        }
+        threes += num + ""; //adds final multiple
+        System.out.println(og_num + " = " +threes); //prints final string
+    }
+}

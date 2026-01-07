@@ -1,0 +1,47 @@
+//DO NOT REMOVE PACKAGE LINE
+//Without this line authograder will not run correctly
+//You can comment it while you work on the problem
+//When everything works - uncomment and submit!
+
+/*
+AI Disclosure:
+Type: N/A
+Reason: N/A
+Prompt: N/A
+ */
+
+//Due to authograder and junit limitation this class will have to be a separate public class
+//However, the best practice is to make it private class inside the List object
+public class TaskNode {
+	//add instance variables/fields to match picture in directions
+    public Task task;
+    public TaskNode nextTask;
+    public TaskNode prevTask;
+    public String name;
+    public Date date;
+
+    public TaskNode(String name, Date date){
+        //initialize all fields (default is null)
+        this.task = new Task(name, date);
+        this.nextTask = null;
+        this.prevTask = null;
+    }
+	public TaskNode(Task task){
+        //initialize all fields;
+        this.task = task;
+        this.nextTask = null;
+        this.prevTask = null;
+    }
+    public TaskNode(String name, Date date, TaskNode prev, TaskNode next){
+		//initialize all fields
+        this.task = new Task(name, date);
+        this.nextTask = next;
+        this.prevTask = prev;
+    }
+    public TaskNode(Task task, TaskNode prev, TaskNode next){
+        //initialize all fields
+        this.task = task;
+        this.prevTask = prev;
+        this.nextTask = next;
+    }
+}

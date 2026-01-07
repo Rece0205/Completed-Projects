@@ -1,0 +1,47 @@
+//DO NOT REMOVE PACKAGE LINE
+//Without this line authograder will not run correctly
+//You can comment it while you work on the problem
+//When everything works - uncomment and submit!
+
+
+/*
+AI Disclosure:
+Type: N/A
+Reason: N/A
+Prompt: N/A
+ */
+public class Card {
+    //add fields
+    private String rank;
+    private String suit;
+
+    //suit (♠, ♦, ♥, or ♣), you can assume suit is valid
+
+
+    public Card(String rank, String suit){
+        //put your code here
+        this.rank = rank;
+        this.suit = suit;
+    }
+
+	//add code for getters, toString and equals methods.
+    public String getRank() {
+        return rank;
+    }
+    public String getSuit() {
+        return suit;
+    }
+    public String toString(){
+        return (rank + suit);
+    }
+    public boolean equals(Object o){
+        if (this==o){
+            return true;
+        }
+        if (!(o instanceof Card)){
+            return false;
+        }
+        Card other = (Card) o;
+        return this.rank.equals(other.rank) && this.suit.equals(other.suit);
+    }
+}

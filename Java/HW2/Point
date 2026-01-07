@@ -1,0 +1,24 @@
+/*
+AI Disclosure:
+Name of AI: ChatGPT
+Reason: Clarification
+Prompt: I asked it to break down what the assignment meant so I knew how to approach
+a problem
+ */
+import bridges.base.Color;
+import bridges.base.ColorGrid;
+
+public class Point extends Mark {
+    private int x;
+    private int y;
+
+    public Point(int x, int y, Color c) {
+        color = c;
+        this.x=x;
+        this.y=y;
+    }
+    @Override
+    public void draw(ColorGrid cg) {
+        cg.set(x, y, color); //colors in a coordinate appropriately
+    }
+}

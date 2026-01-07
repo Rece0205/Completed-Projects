@@ -1,0 +1,73 @@
+/*Header
+/HW 6
+/Name: Rece Johnson
+*/
+public class Patient implements Comparable<Patient>{
+    private int severity;
+    private String arrivaltime;
+    private String name;
+    private String id; //unique
+    public Patient(String id, String name, String arrivaltime, int severity){
+        this.name =name;
+        this.id =id;
+        this.arrivaltime = arrivaltime;
+        this.severity = severity;
+    }
+    public int getSeverity(){
+        return this.severity;
+    }
+    public String getArrivalTime(){
+        return this.arrivaltime;
+    }
+    public String getName(){
+        return this.name;
+    }
+    public String getId(){
+        return this.id;
+    }
+    //patients severity can increase or decrease
+    //this method changes severity
+    public void changeSeverity(int newseverity){
+        this.severity = newseverity;
+    }
+    //returns patient inforamation in (id,name,severity,arrivaltime) form
+    public String toString(){
+        return "("+this.id+","+this.name+","+this.severity+","+this.arrivaltime+")";
+    }
+	
+    /*Make class comparable 
+	*add all required methods 
+	*you might need to change class signature as well
+	*/
+    public int compareTo(Patient op) {
+        if (this.severity != op.severity){
+            return this.severity - op.severity;
+        }
+        String[] myTime = this.getArrivalTime().split(":");
+        String[] opTime = op.getArrivalTime().split(":");
+        int myHour = Integer.parseInt(myTime[0]);
+        int opHour = Integer.parseInt(opTime[0]);
+        if (myHour != opHour){
+            return myHour - opHour;
+        }
+        int myMin = Integer.parseInt(myTime[1]);
+        int opMin = Integer.parseInt(opTime[1]);
+        if (myMin != opMin){
+            return myMin - opMin;
+        }
+        return this.getId().compareTo(op.getId());
+    }
+    /*
+	*add your equals method here
+    *compares all field is o of type Patient
+    *otherwise returns false
+    */
+    @Override
+    public boolean equals(Object obj){
+        if (obj instanceof Patient){
+            Patient other = (Patient) obj;
+            return this.compareTo(other) == 0;
+        }
+        return false;
+    }
+}

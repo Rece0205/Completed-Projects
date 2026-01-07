@@ -1,0 +1,27 @@
+import bridges.base.Color;
+import bridges.base.ColorGrid;
+/*
+AI Disclosure:
+Name of AI: N/A
+Reason: N/A
+Prompt: I didn't feel the need to use ai, as this is similar to horizontalLine
+ */
+public class VerticalLine extends Mark {
+    private int start;
+    private int end;
+    private int x;
+
+    public VerticalLine(int start, int end, int x, Color c) {
+        this.start = start;
+        this.end = end;
+        this.x = x;
+        this.color = c;
+    }
+
+    @Override
+    public void draw(ColorGrid cg) {
+        for(int i = start; i<=end; i++){
+            cg.set(i,x,color);
+        }
+    }
+}

@@ -1,0 +1,270 @@
+/*
+Header
+/HW 5
+/Name: Rece Johnson
+
+AI Disclosure:
+Name: ChatGPT
+Reason: I wasn't sure how to approach multiple problems, and so I would ask for assistance
+Prompt: Please break down *prompt* into simpler terms so I know how to approach the problem.
+*/
+import java.io.IOException;
+import java.text.DecimalFormat;
+import java.util.*;
+
+public class Query {
+    public static int Query0(Iterable<FlightRecord> input) {
+        int sum = 0;
+
+        // There are two common methods of iterating over an Iterable
+
+        // 1. Use the Iterator from the Iterable
+        //Uncomment to see fow it works
+        /*
+        Iterator<FlightRecord> it = input.iterator();
+        while(it.hasNext()) {
+           FlightRecord r = it.next();
+           if (r.ORIGIN.equals("LAX") && r.DEST.equals("ORD") && r.MONTH == 8) {
+                sum++;
+            }
+        }
+         */
+
+        // 2. Use Java's "for each" syntax.
+        // Read this as "for each FlightRecord r from input"
+        for (FlightRecord r : input) {
+            if (r.ORIGIN.equals("LAX") && r.DEST.equals("ORD") && r.MONTH == 8) {
+                sum++;
+            }
+        }
+        return sum;
+    }
+
+    //How many flights out of Cedar Rapids (CID) were there in total?
+    // Return your result as a single integer
+    public static int Query1(Iterable<FlightRecord> input) {
+        int count = 0;
+        for (FlightRecord r : input){ //iterate through the flight record and add 1 if
+            if (r.ORIGIN.equals("CID")){ // origin equals CID
+                count ++;
+            }
+        }
+        return count;
+    }
+
+    //What are the distinct destinations that can be reached in one flight from
+    //Cedar Rapids (CID)? Return each result as a String with the format
+    //“DEST, DEST_STATE_ABR”, for example, “HPN, NY”.
+    //Note that there is a single space after “,” and none before.
+    public static Iterable<String> Query2(Iterable<FlightRecord> input) {
+        HashSet<String> dest = new HashSet<>();
+        for (FlightRecord r : input){ //iterate through and find how many distinct dest there are
+            if (r.ORIGIN.equals("CID")){
+                dest.add(r.DEST + ", " + r.DEST_STATE_ABR);
+            }
+        }
+        return dest;
+    }
+
+    //How many distinct destinations can be reached in one flight from Cedar Rapids (CID)?
+    //Return your result as a single integer
+    public static int Query3(Iterable<FlightRecord> input) {
+        HashSet<String> dest = new HashSet<>();
+        for (FlightRecord r : input){ //same code as Query3, but return size instead
+            if (r.ORIGIN.equals("CID")){
+                dest.add(r.DEST + ", " + r.DEST_STATE_ABR);
+            }
+        }
+        return dest.size();
+    }
+
+    // How many flights out of Cedar Rapids (CID) were there for each destination?
+    // You only need to include destinations for which there was at least 1 flight from CID.
+    // Return each result as a String with the format “DEST=number of flights”.
+    // For example, if there were 10 flights from CID to LAX,
+    // then the string should be “LAX = 10”.
+    // Note that there are no space characters on either side of “=”
+    public static Iterable<String> Query4(Iterable<FlightRecord> input) {
+        HashMap<String, Integer> map = new HashMap<>();
+        for (FlightRecord r : input){
+            if(r.ORIGIN.equals("CID")){
+                int count = map.getOrDefault(r.DEST, 0);
+                map.put(r.DEST, count++);
+            }
+        }
+        ArrayList<String> result = new ArrayList<>();
+        for (String dest : map.keySet()){
+            result.add(dest + "=" + map.get(dest));
+        }
+        return result;
+    }
+
+    // What month had the most flights and how many flights was that?
+    // Return your result as a String of the form “MONTH had NUM flights”.
+    // For example, if the month with the most flights was 7 and
+    // there were 500 flights then return “7 had 500 flights”
+    public static String Query5(Iterable<FlightRecord> input) {
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for (FlightRecord r : input){
+            int month = r.MONTH;
+            int count = map.getOrDefault(month, 0);
+            map.put(month, count);
+        }
+        int maxMonth = 0;
+        int maxCount = 0;
+        for (int month : map.keySet()){
+            int count = map.get(month);
+            if (count > maxCount){
+                maxMonth = month;
+                maxCount = count;
+            }
+        }
+        return maxMonth + " had " + maxCount + " flights";
+    }
+    // What pair of states has the most flights between them in either direction?
+    // Return your result as a single String with the two states in alphabetical order.
+    // For example, if the two states are IA and IL,
+    // then return “(IA,IL)”. Note there are no space characters around “,”
+    public static String Query6(Iterable<FlightRecord> input) {
+        HashMap<String, Integer> flights = new HashMap<>();
+        for (FlightRecord r : input){
+            String s1 = r.ORIGIN_STATE_ABR;
+            String s2 = r.DEST_STATE_ABR;
+            String pair;
+            if (s1.compareTo(s2) < 0){
+                pair = "(" + s1 + "," + s2 + ")";
+            }
+            else{
+                pair = "(" + s2 + "," + s1 + ")";
+            }
+            flights.put(pair, flights.getOrDefault(pair, 0) + 1);
+        }
+        String maxPair = "";
+        int maxCount = 0;
+        for (String pair : flights.keySet()){
+            int count = flights.get(pair);
+            if (count > maxCount){
+                maxCount = count;
+                maxPair = pair;
+            }
+        }
+        return maxPair;
+    }
+
+    //What distinct states can you not get to from an Iowa (IA) airport
+    // in one (direct) flight? Only include states that are present somewhere in the
+    // dataset as destination. Return an Iterable<String>
+    //containing those states.
+    public static Iterable<String> Query7(Iterable<FlightRecord> input) {
+        HashSet<String> allStates = new HashSet<>();
+        HashSet<String> distinctStates = new HashSet<>();
+        for (FlightRecord r : input){
+            allStates.add(r.DEST_STATE_ABR);
+            if (r.ORIGIN_STATE_ABR.equals("IA")){
+                distinctStates.add(r.DEST_STATE_ABR);
+            }
+        }
+        allStates.removeAll(distinctStates);
+        return allStates;
+    }
+
+    // For each state, what is the percentage of intra-state flights, that is,
+    // flights that stay within the same state? For example, CID to DSM stays within Iowa.
+    // Return each result as a String of the form “STATE=PERCENT”.
+    // Round and display the percentage with three decimal digits and omit the 0
+    // before the decimal point. For example, if the percentage of intra-state
+    // flights in Florida is 5%, then the result should be “FL=.050”.
+    // You shouldn’t include states if they don’t have flights from them at all. Here
+    // is example code to produce the desired number format.
+    public static Iterable<String> Query8(Iterable<FlightRecord> input) {
+        Map<String, Integer> totalFlights = new HashMap<>();
+        Map<String, Integer> inStateFlights = new HashMap<>();
+        for (FlightRecord r : input){
+            String origin = r.ORIGIN_STATE_ABR;
+            String dest = r.DEST_STATE_ABR;
+            totalFlights.put(origin, inStateFlights.getOrDefault(origin, 0) + 1);
+            if (origin.equals(dest)){
+                inStateFlights.put(origin, inStateFlights.getOrDefault(origin, 0) + 1);
+            }
+        }
+        ArrayList<String> result = new ArrayList<>();
+        DecimalFormat df = new DecimalFormat("#.000");
+        for (String state : totalFlights.keySet()){
+            int total = totalFlights.get(state);
+            int inState = inStateFlights.getOrDefault(state, 0);
+            float percent = (float) inState/total;
+            String format = df.format(percent);
+            result.add(state + "=" + format);
+        }
+        return result;
+    }
+
+    // For each state, what is the airline (UNIQUE_CARRIER_NAME)
+    // with the most flights into that state? Return each result as “STATE,AIRLINE”.
+    // For example, if the airline most flying to Kentucky is United
+    // Parcel Service, then “KY,United Parcel Service”
+    public static Iterable<String> Query9(Iterable<FlightRecord> input) {
+        Map<String, Map<String, Integer>> flights = new HashMap<>();
+        for (FlightRecord r : input){
+            String state = r.DEST_STATE_ABR;
+            String airline = r.UNIQUE_CARRIER_NAME;
+            if(!flights.containsKey(state)){
+                flights.put(state, new HashMap<String, Integer>());
+            }
+            Map<String, Integer> inner = flights.get(state);
+            inner.put(airline, inner.getOrDefault(airline, 0) + 1);
+        }
+        List<String> result = new ArrayList<>();
+        for (String state : flights.keySet()){
+            Map<String, Integer> inner = flights.get(state);
+            String top = null;
+            int maxFlights = 0;
+            for(Map.Entry<String, Integer> entry : inner.entrySet()){
+                String airline = entry.getKey();
+                int count = entry.getValue();
+                if (top == null || count > maxFlights){
+                    top = airline;
+                    maxFlights = count;
+                }
+            }
+            result.add(state + "," + top);
+        }
+        return result;
+    }
+
+    //What distinct routes are there from CID to LAX that consist of exactly
+    // two flights (i.e., have a “layover”)? Such a route exists if the
+    // destination of the first flight is the origin of the second flight.
+    // Return each result as a String with the format “ORIGIN1->DEST1->DEST2”.
+    // For example, if there is a flight from CID to ALB and a flight from ALB to LAX,
+    // then the result should be “CID->ALB->LAX”.
+    //Note that we don’t include ORIGIN2 in the output because it is the same as DEST1.
+    public static Iterable<String> Query10(Iterable<FlightRecord> input) {
+        Map<String, HashSet<String>> flight = new HashMap<>();
+        for (FlightRecord r : input){
+            flight.putIfAbsent(r.ORIGIN, new HashSet<>());
+            flight.get(r.ORIGIN).add(r.DEST);
+        }
+        HashSet<String> route = new HashSet<>();
+        if (flight.containsKey("CID")){
+            for (String dest1 : flight.get("CID")){
+                if (flight.containsKey(dest1)){
+                    for (String dest2 : flight.get(dest1)){
+                        if (dest2.equals("LAX")){
+                            route.add("CID" + "->" + dest1 + "->" + "LAX");
+                        }
+                    }
+                }
+            }
+        }
+        return route;
+    }
+
+    public static void main(String[] args) throws IOException {
+        //This will run Query0 provided by us on flights1990.csv
+        Iterable<FlightRecord> input = DataImporter.getData("flights/flights1990.csv");
+        int result = Query0(input);
+        System.out.println(result);
+    }
+
+}

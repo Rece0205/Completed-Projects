@@ -1,0 +1,52 @@
+//DO NOT REMOVE PACKAGE LINE
+//Without this line authograder will not run correctly
+//You can comment it while you work on the problem
+//When everything works - uncomment and submit!
+
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+/*
+AI Disclosure:
+Type: ChatGPT
+Reason: Error while testing
+Prompt: I asked it to explain where the error in my code was so I knew how to approach
+the rest of the problem
+ */
+
+public class SuitIterator implements Iterator<Card> {
+    //add instance variable/fields  as needed (suggested a list and node and suit)
+    private DoubleNode<Card> current;
+    private String suit;
+    public SuitIterator(Deck d, String suit){
+        //put your code here
+        this.suit = suit;
+        current = d.getTop();
+        while (current != null && !current.data.getSuit().equals(suit)){
+            current = current.next;
+        }
+    }
+    @Override
+    public boolean hasNext() {
+        //put your code here
+        if (current == null){
+            return false;
+        }
+        else{
+            return true;
+        }
+    }
+    @Override
+    public Card next() {
+        //put your code here
+        if (hasNext() == false){
+            throw new NoSuchElementException("No cards of this suit remain");
+        }
+        Card card = current.data;
+        current = current.next;
+        while (current != null && !current.data.getSuit().equals(suit)){
+            current = current.next;
+        }
+        return card;
+	}
+}

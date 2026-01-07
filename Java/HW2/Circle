@@ -1,0 +1,37 @@
+import bridges.base.Color;
+import bridges.base.ColorGrid;
+/*
+AI Disclosure:
+Name of AI: ChatGPT
+Reason: Clarification
+Prompt: I asked it to break down what the assignment meant so I knew how to approach
+a problem
+ */
+public class Circle extends Mark {
+    private int r;
+    private int xc;
+    private int yc;
+    public Circle(int radius, int xcenter, int ycenter, Color color) {
+        r = radius;
+        xc = xcenter;
+        yc= ycenter;
+        this.color = color;
+    }
+    @Override
+    public void draw(ColorGrid cg) {
+        int x = r;
+        int y = 0;
+        int error = 0;
+        while (x>=y){
+            // this will set each color correctly, and covers every posible combination
+            cg.set(yc + y, xc+x, color);
+            cg.set(yc+x, xc+y, color);
+            cg.set(yc-y, xc-x, color);
+            cg.set(yc-x, xc-y, color);
+            cg.set(yc+y, xc-x, color);
+            cg.set(yc-y,xc+x,color);
+            cg.set(yc+x, xc-y, color);
+            cg.set(yc-x, xc+y, color);
+        }
+    }
+}

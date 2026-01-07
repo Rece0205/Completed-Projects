@@ -1,0 +1,44 @@
+//DO NOT REMOVE PACKAGE LINE
+//Without this line authograder will not run correctly
+//You can comment it while you work on the problem
+//When everything works - uncomment and submit!
+
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+/*
+AI Disclosure:
+Type: ChatGPT
+Reason: I couldn't understand what the prompt was asking
+Prompt: I asked it to break down what it was asking so I knew how to approach a problem like this
+ */
+
+public class TopToLastIterator implements Iterator<Card> {
+    //Add instance variable/fields  as needed (suggested a list and node)
+    private DoubleNode<Card> current;
+    public TopToLastIterator(Deck d){
+		//put your code here
+        current = d.getTop();
+    }
+
+    @Override
+    public boolean hasNext() {
+        if (current == null){
+            return false;
+        }
+        else{
+            return true;
+        }
+    }
+
+    @Override
+    public Card next() {
+        //put your code here
+        if (hasNext() == false){
+            throw new NoSuchElementException("No card remains");
+        }
+        Card card = current.data;
+        current = current.next;
+        return card;
+    }
+}

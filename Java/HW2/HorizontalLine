@@ -1,0 +1,30 @@
+import bridges.base.Color;
+import bridges.base.ColorGrid;
+
+/*
+AI Disclosure:
+Name of AI: ChatGPT
+Reason: Clarification
+Prompt: I asked it to break down what the assignment meant so I knew how to approach
+a problem
+ */
+public class HorizontalLine extends Mark {
+    private int start;
+    private int end;
+    private int y;
+
+    public HorizontalLine(int start, int end, int y, Color c) {
+        this.start = start;
+        this.end = end;
+        this.y = y;
+        this.color = c;
+    }
+
+    @Override
+    public void draw(ColorGrid cg) {
+        //sets color accordingly. This is essentially the same code for verticalLine
+        for(int i = start; i<=end;i++){
+            cg.set(y,i,color);
+        }
+    }
+}

@@ -1,0 +1,67 @@
+//DO NOT REMOVE PACKAGE LINE
+//Without this line authograder will not run correctly
+//You can comment it while you work on the problem
+//When everything works - uncomment and submit!
+
+/*
+AI Disclosure:
+Type: ChatGPT
+Reason: Error explanation
+Prompt: Equals was giving me an error that I couldn't decipher, so I asked it to break
+down the error
+ */
+
+public class Task {
+    private String taskName;
+    private Date dueDate;
+    //status is true is the task is completes, else it's false
+    private boolean status;
+    public Task(String name, Date date){
+        this.taskName = name;
+        this.dueDate = date;
+        this.status = false;
+    }
+
+    public String getTaskName(){
+        return taskName;
+    }
+    public Date getDueDate(){
+        return dueDate;
+    }
+	public boolean getStatus(){
+        return status;
+    }
+    //Add completed method that updates status of the Task
+    public void completed(){
+        this.status = true;
+    }
+
+    //Add toString method
+    public String toString(){
+        if (status) {
+            return taskName + " is due " + dueDate + " status completed";
+        }
+        else {
+            return taskName + " is due " + dueDate + " status not completed";
+        }
+    }
+
+
+        //equals method that recieves Object o
+    //returns true only if the Object is of type Task
+    //and all the fields of task match
+    public boolean equals(Object o){
+        if (this == o){
+            return true;
+        }
+        if (!(o instanceof Task)){
+            return false;
+        }
+        Task other = (Task)o;
+        return (this.taskName.equals(other.taskName)
+                && this.dueDate.getTime().equals(other.dueDate.getTime())
+                && this.dueDate.getDay() == (other.dueDate.getDay())
+                && this.dueDate.getMonth() == (other.dueDate.getMonth())
+                && this.status==other.status);
+	}
+}

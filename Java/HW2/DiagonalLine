@@ -1,0 +1,56 @@
+import bridges.base.Color;
+import bridges.base.ColorGrid;
+
+/*
+AI Disclosure:
+Name of AI: ChatGPT
+Reason: Clarification
+Prompt: I asked it to break down what the assignment meant so I knew how to approach
+a problem
+ */
+public class DiagonalLine extends Mark {
+    private int x0;
+    private int x1;
+    private int y0;
+    private int y1;
+    private int x;
+    private int y;
+
+    public DiagonalLine(int x0, int y0, int x1, int y1, Color color) {
+        this.x0 = x0;
+        this.x1 = x1;
+        this.y0 = y0;
+        this.y1 = y1;
+        this.color = color;
+    }
+
+    @Override
+    public void draw(ColorGrid cg) {
+        int xDir = 0;
+        int yDir = 0;
+        int dx = Math.abs(x1-x0);
+        int dy = Math.abs(y1-y0);
+        int error = dx+dy;
+        int error1 = 0;
+
+        cg.set(y,x,color);
+        while(x != x1|| y!= y1){
+            //sets coordinates accordingly
+            error1 = error*2;
+            if (x==x1){
+                y++;
+                cg.set(y,x,color);
+                continue;
+            }
+            if (error1>=dy){
+                error += dy;
+                x+=xDir;
+            }
+            if (error1 <=dx){
+                error+=dx;
+                y+=yDir;
+            }
+            cg.set(y,x,color);
+        }
+    }
+}

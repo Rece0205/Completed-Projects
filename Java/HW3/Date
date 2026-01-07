@@ -1,0 +1,38 @@
+//DO NOT REMOVE PACKAGE LINE
+//Without this line authograder will not run correctly
+//You can comment it while you work on the problem
+//When everything works - uncomment and submit!
+
+/*
+AI Disclosure:
+Type: N/A
+Reason: N/A
+Prompt: N/A
+*/
+public class Date {
+    private int day;
+    private int month;
+    //String time is specially formated with hour(HH):minutes(MM)(AM/PM)
+    //Examples: 05:30PM, 12:23AM and 03:45PM
+    private String time;
+	//To construct a date a legit day, month and string representing time are required
+	//Assume correct input, not need to check if input is legit
+    public Date(int day, int month, String time){
+        this.day = day;
+        this.month = month;
+        this.time = time;
+    }
+    public int getDay(){
+        return this.day;
+    }
+    public int getMonth(){
+        return this.month;
+    }
+    public String getTime(){
+        return this.time;
+    }
+    //create toString method
+    public String toString(){
+        return (month + "/" + day + " " + time);
+    }
+}

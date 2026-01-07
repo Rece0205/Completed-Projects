@@ -1,0 +1,136 @@
+//DO NOT REMOVE PACKAGE LINE
+//Without this line authograder will not run correctly
+//You can comment it while you work on the problem
+//When everything works - uncomment and submit!
+
+/*
+AI Use Disclosure:
+Tool: ChatGPT
+Purpose: Explained what some questions were asking.
+Details: I simply asked it to explain some questions differently so I could better
+understand it.
+*/
+
+public class ToDoList {
+
+    private TaskNode firstTask;
+    private TaskNode lastTask;
+    private int size;
+
+    public ToDoList(){
+        //add commands for the deafult and only costructor
+        this.firstTask = null;
+        this.lastTask = null;
+        this.size = 0;
+    }
+    public int size() {
+        return this.size;
+    }
+
+    public TaskNode getFirstTask() {
+        return this.firstTask;
+    }
+
+    public TaskNode getLastTask(){
+        return this.lastTask;
+    }
+    //inserts task at the end
+    public void insertTask(Task t){
+        TaskNode newNode = new TaskNode(t);
+        if (this.firstTask == null) {
+            this.firstTask = newNode;
+            this.lastTask = newNode;
+        }
+        else {
+            this.lastTask.nextTask = newNode;
+            newNode.prevTask = this.lastTask;
+            this.lastTask = newNode;
+        }
+        this.size++;
+    }
+
+    //print toDoList in "[]", separated by ","
+    //See HW3 document for examples
+    public void printToDoList() {
+        StringBuilder result = new StringBuilder("[");
+        TaskNode current = this.firstTask;
+        while (current != null) {
+            result.append(current.task.toString());
+            if (current.nextTask != null) {
+                result.append(", ");
+            }
+            current = current.nextTask;
+        }
+        result.append("]");
+        System.out.println(result.toString());
+    }
+
+    //markCompleted takes provided Task ans updates is status to completed
+    public void markCompleted(Task t){
+        TaskNode current = this.firstTask;
+        while (current != null){
+            if (current.task.equals(t)) {
+                current.task.completed();
+                return;
+            }
+            current = current.nextTask;
+        }
+    }
+    //creates a list that has all tasks that have this day and month as due date
+    //order is exact same as in original list
+    public ToDoList todaysList(int day, int month){
+        ToDoList todaysList = new ToDoList();
+        TaskNode current = this.firstTask;
+        while (current != null) {
+            Task currentTask = current.task;
+            Date dueDate = currentTask.getDueDate();
+            if (dueDate.getDay() == day && dueDate.getMonth() == month){
+                todaysList.insertTask(currentTask);
+            }
+            current = current.nextTask;
+        }
+        return todaysList;
+
+    }
+
+    //Deletes given task if the task is in list
+    public void deleteTask(Task t){
+        TaskNode current = this.firstTask;
+        while (current != null) {
+            if (current.task.equals(t)) {
+                if (current == this.firstTask) {
+                    this.firstTask = current.nextTask;
+                    if (this.firstTask != null) {
+                        this.firstTask.prevTask = null;
+                    } else {
+                        this.lastTask = null;
+                    }
+                }
+                else if (current == this.lastTask) {
+                    this.lastTask = current.prevTask;
+                    if (this.lastTask != null) {
+                        this.lastTask.nextTask = null;
+                    }
+                }
+                else {
+                    current.prevTask.nextTask = current.nextTask;
+                    current.nextTask.prevTask = current.prevTask;
+                }
+                this.size--;
+                return;
+            }
+            current = current.nextTask;
+        }
+    }
+    //Remove all completed tasks from the list
+    public void removeCompleted(){
+        TaskNode current = this.firstTask;
+        while (current != null) {
+            TaskNode nextNode = current.nextTask;
+            if (current.task.getStatus()) {
+                deleteTask(current.task);
+            }
+            current = nextNode;
+        }
+    }
+}
